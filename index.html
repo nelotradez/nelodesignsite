@@ -1,0 +1,490 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nelo Design Co. — Websites & Landing Pages for Local Businesses</title>
+  <meta name="description" content="Nelo Design Co. builds clean, fast, conversion-focused websites and landing pages for local businesses. Starting at $199." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --black: #111110;
+      --white: #ffffff;
+      --gray-50: #F8F7F4;
+      --gray-100: #EFEDE8;
+      --gray-200: #D8D6CE;
+      --gray-400: #9E9C95;
+      --gray-600: #6B6A65;
+      --green-bg: #EAF3DE;
+      --green-text: #27500A;
+      --blue-bg: #E6F1FB;
+      --blue-text: #0C447C;
+      --accent: #111110;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      color: var(--black);
+      background: var(--white);
+      font-size: 15px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* NAV */
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.25rem 2.5rem;
+      border-bottom: 0.5px solid var(--gray-200);
+      position: sticky;
+      top: 0;
+      background: rgba(255,255,255,0.96);
+      backdrop-filter: blur(8px);
+      z-index: 100;
+    }
+    .nav-logo { font-family: 'Playfair Display', serif; font-size: 18px; font-weight: 500; letter-spacing: 0.02em; color: var(--black); text-decoration: none; }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a { text-decoration: none; color: var(--gray-600); font-size: 13px; font-weight: 400; letter-spacing: 0.04em; transition: color 0.2s; }
+    .nav-links a:hover { color: var(--black); }
+    .nav-cta { display: inline-flex; align-items: center; gap: 6px; background: var(--black); color: var(--white); padding: 0.5rem 1.1rem; border-radius: 2px; font-size: 13px; font-weight: 500; text-decoration: none; transition: opacity 0.2s; letter-spacing: 0.03em; }
+    .nav-cta:hover { opacity: 0.8; }
+
+    /* SECTIONS */
+    section { padding: 5rem 2.5rem; }
+    .section-label { font-size: 11px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gray-600); margin-bottom: 1.5rem; display: flex; align-items: center; gap: 8px; }
+    .section-label::before { content: ''; display: inline-block; width: 20px; height: 1px; background: var(--gray-400); }
+
+    /* HERO */
+    #hero { padding: 6rem 2.5rem 5rem; max-width: 760px; }
+    #hero h1 { font-family: 'Playfair Display', serif; font-size: 54px; font-weight: 400; line-height: 1.15; letter-spacing: -0.01em; margin-bottom: 1.5rem; }
+    #hero h1 em { font-style: italic; color: var(--gray-400); }
+    #hero p { font-size: 17px; font-weight: 300; color: var(--gray-600); max-width: 500px; line-height: 1.8; margin-bottom: 2.5rem; }
+    .cta-row { display: flex; align-items: center; gap: 1.5rem; flex-wrap: wrap; }
+    .btn-primary { display: inline-flex; align-items: center; gap: 8px; background: var(--black); color: var(--white); padding: 0.75rem 1.75rem; border-radius: 2px; font-size: 14px; font-weight: 500; letter-spacing: 0.04em; text-decoration: none; transition: opacity 0.2s; }
+    .btn-primary:hover { opacity: 0.8; }
+    .btn-ghost { font-size: 14px; color: var(--gray-600); text-decoration: none; display: flex; align-items: center; gap: 6px; transition: color 0.2s; }
+    .btn-ghost:hover { color: var(--black); }
+    .divider { height: 0.5px; background: var(--gray-200); margin: 0 2.5rem; }
+
+    /* SERVICES */
+    #services { padding: 5rem 2.5rem; }
+    .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); border: 0.5px solid var(--gray-200); border-radius: 4px; overflow: hidden; }
+    .service-card { padding: 2rem 1.75rem; border-right: 0.5px solid var(--gray-200); background: var(--white); transition: background 0.2s; }
+    .service-card:last-child { border-right: none; }
+    .service-card:hover { background: var(--gray-50); }
+    .service-icon { font-size: 22px; margin-bottom: 1rem; color: var(--black); }
+    .service-card h3 { font-size: 14px; font-weight: 500; margin-bottom: 0.5rem; }
+    .service-card p { font-size: 13px; color: var(--gray-600); line-height: 1.65; font-weight: 300; }
+
+    /* WHY */
+    #why { background: var(--gray-50); }
+    .why-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; max-width: 960px; }
+    #why h2 { font-family: 'Playfair Display', serif; font-size: 32px; font-weight: 400; line-height: 1.3; margin-bottom: 1.25rem; }
+    #why p { font-size: 14px; font-weight: 300; color: var(--gray-600); line-height: 1.8; margin-bottom: 1rem; }
+    .stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .stat-card { padding: 1.25rem; background: var(--white); border-radius: 8px; border: 0.5px solid var(--gray-200); }
+    .stat-num { font-family: 'Playfair Display', serif; font-size: 28px; font-weight: 400; line-height: 1; margin-bottom: 0.35rem; }
+    .stat-label { font-size: 12px; color: var(--gray-600); font-weight: 300; }
+
+    /* ROI */
+    #roi { padding: 5rem 2.5rem; }
+    #roi h2 { font-family: 'Playfair Display', serif; font-size: 32px; font-weight: 400; line-height: 1.25; margin-bottom: 0.75rem; }
+    #roi .roi-sub { font-size: 14px; font-weight: 300; color: var(--gray-600); line-height: 1.8; max-width: 540px; margin-bottom: 3rem; }
+    .roi-grid { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 3rem; align-items: start; margin-bottom: 3rem; }
+    .roi-inputs { display: flex; flex-direction: column; gap: 1.75rem; }
+    .roi-field label { display: block; font-size: 12px; font-weight: 500; letter-spacing: 0.04em; color: var(--gray-600); margin-bottom: 8px; }
+    .roi-slider-row { display: flex; align-items: center; gap: 12px; }
+    .roi-slider-row input[type=range] { flex: 1; -webkit-appearance: none; appearance: none; height: 3px; background: var(--gray-200); border-radius: 2px; outline: none; }
+    .roi-slider-row input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 16px; height: 16px; border-radius: 50%; background: var(--black); cursor: pointer; }
+    .roi-val { font-size: 14px; font-weight: 500; min-width: 72px; text-align: right; }
+    .roi-context { font-size: 11px; color: var(--gray-400); font-weight: 300; margin-top: 5px; font-style: italic; }
+    .roi-field select { width: 100%; padding: 0.6rem 0.75rem; border: 0.5px solid var(--gray-200); border-radius: 4px; font-family: 'DM Sans', sans-serif; font-size: 13px; color: var(--black); background: var(--white); outline: none; margin-top: 2px; }
+    .roi-results { display: flex; flex-direction: column; gap: 10px; }
+    .result-card { background: var(--gray-50); border-radius: 8px; padding: 1rem 1.25rem; }
+    .result-card.green { background: var(--green-bg); }
+    .rc-label { font-size: 11px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: var(--gray-600); margin-bottom: 4px; }
+    .result-card.green .rc-label { color: var(--green-text); opacity: 0.75; }
+    .rc-num { font-family: 'Playfair Display', serif; font-size: 26px; font-weight: 400; line-height: 1; }
+    .result-card.green .rc-num { color: var(--green-text); }
+    .rc-sub { font-size: 12px; font-weight: 300; color: var(--gray-600); margin-top: 3px; }
+    .result-card.green .rc-sub { color: var(--green-text); opacity: 0.7; }
+
+    .comparison-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 12px; margin-bottom: 2rem; }
+    .comp-card { background: var(--gray-50); border-radius: 8px; padding: 1.25rem; text-align: center; }
+    .comp-card.nelo { background: var(--white); border: 1.5px solid var(--black); }
+    .cc-label { font-size: 11px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: var(--gray-600); margin-bottom: 8px; }
+    .comp-card.nelo .cc-label { color: var(--black); }
+    .cc-price { font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 400; }
+    .cc-note { font-size: 12px; font-weight: 300; color: var(--gray-600); margin-top: 6px; line-height: 1.5; }
+    .roi-quote { border-left: 2px solid var(--gray-200); padding: 0.75rem 1.5rem; }
+    .roi-quote p { font-size: 14px; font-weight: 300; color: var(--gray-600); line-height: 1.8; font-style: italic; font-family: 'Playfair Display', serif; }
+
+    /* PRICING */
+    #pricing { background: var(--gray-50); }
+    #pricing h2 { font-family: 'Playfair Display', serif; font-size: 32px; font-weight: 400; margin-bottom: 0.5rem; }
+    #pricing .pricing-sub { font-size: 14px; font-weight: 300; color: var(--gray-600); margin-bottom: 2.5rem; }
+    .pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-bottom: 12px; }
+    .price-card { background: var(--white); border: 0.5px solid var(--gray-200); border-radius: 12px; padding: 1.5rem; display: flex; flex-direction: column; transition: border-color 0.2s; }
+    .price-card:hover { border-color: var(--gray-400); }
+    .price-card.featured { border: 2px solid var(--black); }
+    .featured-badge { display: inline-block; background: var(--black); color: var(--white); font-size: 10px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; padding: 3px 10px; border-radius: 4px; margin-bottom: 0.75rem; width: fit-content; }
+    .price-card h3 { font-size: 14px; font-weight: 500; margin-bottom: 0.4rem; }
+    .price-amount { font-family: 'Playfair Display', serif; font-size: 32px; font-weight: 400; line-height: 1; margin-bottom: 0.2rem; }
+    .price-period { font-size: 12px; color: var(--gray-600); font-weight: 300; margin-bottom: 1.25rem; }
+    .price-divider { height: 0.5px; background: var(--gray-200); margin-bottom: 1.25rem; }
+    .price-features { list-style: none; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+    .price-features li { display: flex; align-items: flex-start; gap: 8px; font-size: 12px; color: var(--gray-600); font-weight: 300; line-height: 1.5; }
+    .price-features li i { font-size: 14px; color: #3B6D11; margin-top: 1px; flex-shrink: 0; }
+    .price-cta { margin-top: 1.5rem; display: block; text-align: center; padding: 0.6rem; border: 0.5px solid var(--gray-200); border-radius: 2px; font-size: 13px; font-weight: 500; color: var(--black); text-decoration: none; transition: background 0.2s; }
+    .price-cta:hover { background: var(--gray-50); }
+    .price-card.featured .price-cta { background: var(--black); color: var(--white); border-color: var(--black); }
+    .price-card.featured .price-cta:hover { opacity: 0.8; }
+    .maintenance-card { background: var(--white); border: 0.5px solid var(--gray-200); border-radius: 12px; padding: 1.5rem 2rem; display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-items: start; }
+    .maintenance-card h3 { font-size: 14px; font-weight: 500; margin-bottom: 0.4rem; }
+
+    /* PROCESS */
+    #process { padding: 5rem 2.5rem; }
+    .steps { border: 0.5px solid var(--gray-200); border-radius: 4px; overflow: hidden; margin-top: 2rem; }
+    .step { display: flex; align-items: flex-start; gap: 1.75rem; padding: 1.5rem 2rem; border-bottom: 0.5px solid var(--gray-200); background: var(--white); transition: background 0.2s; }
+    .step:last-child { border-bottom: none; }
+    .step:hover { background: var(--gray-50); }
+    .step-num { font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 400; color: var(--gray-400); min-width: 28px; line-height: 1; padding-top: 2px; }
+    .step-content h3 { font-size: 14px; font-weight: 500; margin-bottom: 0.3rem; }
+    .step-content p { font-size: 13px; color: var(--gray-600); font-weight: 300; line-height: 1.65; }
+
+    /* CONTACT */
+    #contact { background: var(--gray-50); text-align: center; }
+    #contact h2 { font-family: 'Playfair Display', serif; font-size: 36px; font-weight: 400; margin-bottom: 0.75rem; }
+    #contact p { font-size: 14px; color: var(--gray-600); font-weight: 300; margin-bottom: 2rem; }
+    .contact-row { display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; }
+    .contact-pill { display: flex; align-items: center; gap: 8px; padding: 0.65rem 1.5rem; border: 0.5px solid var(--gray-200); border-radius: 2px; font-size: 13px; background: var(--white); color: var(--black); text-decoration: none; transition: border-color 0.2s; }
+    .contact-pill:hover { border-color: var(--gray-400); }
+
+    /* FOOTER */
+    footer { padding: 1.5rem 2.5rem; border-top: 0.5px solid var(--gray-200); display: flex; justify-content: space-between; align-items: center; }
+    .footer-logo { font-family: 'Playfair Display', serif; font-size: 14px; font-weight: 500; }
+    footer p { font-size: 12px; color: var(--gray-600); font-weight: 300; }
+
+    @media (max-width: 700px) {
+      nav { padding: 1rem 1.25rem; }
+      .nav-links { display: none; }
+      #hero { padding: 3.5rem 1.25rem 3rem; }
+      #hero h1 { font-size: 36px; }
+      section { padding: 3.5rem 1.25rem; }
+      .divider { margin: 0 1.25rem; }
+      .why-inner { grid-template-columns: 1fr; gap: 2rem; }
+      .roi-grid { grid-template-columns: 1fr; }
+      .comparison-grid { grid-template-columns: 1fr; }
+      .maintenance-card { grid-template-columns: 1fr; }
+      footer { flex-direction: column; gap: 0.5rem; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a class="nav-logo" href="#">Nelo Design Co.</a>
+    <ul class="nav-links">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#roi">ROI</a></li>
+      <li><a href="#pricing">Pricing</a></li>
+      <li><a href="#process">Process</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a class="nav-cta" href="mailto:NeloDesignCo@gmail.com">Get a free quote <i class="ti ti-arrow-right"></i></a>
+  </nav>
+
+  <section id="hero">
+    <div class="section-label">Web Design & Development</div>
+    <h1>Websites that turn visitors into <em>customers.</em></h1>
+    <p>We build clean, fast, and conversion-focused websites and landing pages for local businesses. No bloat — just results.</p>
+    <div class="cta-row">
+      <a class="btn-primary" href="mailto:NeloDesignCo@gmail.com">Get a free quote <i class="ti ti-arrow-right"></i></a>
+      <a class="btn-ghost" href="#pricing">See pricing <i class="ti ti-arrow-right" style="font-size:13px"></i></a>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <section id="services">
+    <div class="section-label">What we offer</div>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-icon"><i class="ti ti-layout-2"></i></div>
+        <h3>Landing Pages</h3>
+        <p>High-converting single pages built to capture leads and drive action from day one.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon"><i class="ti ti-world"></i></div>
+        <h3>Business Websites</h3>
+        <p>Full websites that represent your brand, build trust, and bring in new customers.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon"><i class="ti ti-device-mobile"></i></div>
+        <h3>Mobile-First Design</h3>
+        <p>Every site looks and works flawlessly on phones, tablets, and desktops.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon"><i class="ti ti-refresh"></i></div>
+        <h3>Redesigns</h3>
+        <p>Outdated site? We modernize and rebuild it to reflect where your business is today.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="why">
+    <div class="why-inner">
+      <div>
+        <div class="section-label">Why Nelo</div>
+        <h2>Built for businesses that want to grow.</h2>
+        <p>Most local businesses have websites that don't work for them. Slow, hard to navigate, or just plain forgettable.</p>
+        <p>We fix that. Every site we build is fast, clear, and designed with your customer in mind — not just aesthetics.</p>
+      </div>
+      <div class="stats-grid">
+        <div class="stat-card"><div class="stat-num">Fast</div><div class="stat-label">Quick turnaround, ready in days</div></div>
+        <div class="stat-card"><div class="stat-num">Clean</div><div class="stat-label">No clutter, no confusion</div></div>
+        <div class="stat-card"><div class="stat-num">Local</div><div class="stat-label">Serving Miami & beyond</div></div>
+        <div class="stat-card"><div class="stat-num">Yours</div><div class="stat-label">You own it, fully</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="roi">
+    <div class="section-label">The math is simple</div>
+    <h2>See what one new customer<br>is worth to your business.</h2>
+    <p class="roi-sub">Most local businesses don't realize how quickly a website pays for itself. Plug in your numbers and see for yourself — no pressure, just perspective.</p>
+
+    <div class="roi-grid">
+      <div class="roi-inputs">
+        <div class="roi-field">
+          <label>Average value of one customer ($)</label>
+          <div class="roi-slider-row">
+            <input type="range" id="custVal" min="50" max="5000" step="50" value="500">
+            <span class="roi-val" id="custValOut">$500</span>
+          </div>
+          <div class="roi-context">e.g. a contractor averaging $2,000/job, a salon at $80/visit</div>
+        </div>
+        <div class="roi-field">
+          <label>How often does a customer come back? (times/year)</label>
+          <div class="roi-slider-row">
+            <input type="range" id="freq" min="1" max="24" step="1" value="3">
+            <span class="roi-val" id="freqOut">3×/yr</span>
+          </div>
+          <div class="roi-context">restaurants: 12–24×, contractors: 1–2×, salons: 6–12×</div>
+        </div>
+        <div class="roi-field">
+          <label>New customers you'd expect from a website (per month)</label>
+          <div class="roi-slider-row">
+            <input type="range" id="newCust" min="1" max="30" step="1" value="3">
+            <span class="roi-val" id="newCustOut">3/mo</span>
+          </div>
+          <div class="roi-context">even 2–3 new customers/month is a conservative estimate</div>
+        </div>
+        <div class="roi-field">
+          <label>Which package are you considering?</label>
+          <select id="pkgSelect">
+            <option value="199">Landing Page Starter — $199</option>
+            <option value="399" selected>Landing Page Pro — $399</option>
+            <option value="599">Business Website — $599</option>
+            <option value="999">Business Website Pro — $999</option>
+          </select>
+        </div>
+      </div>
+      <div class="roi-results" id="results"></div>
+    </div>
+
+    <div class="section-label" style="margin-bottom:1rem;">What others charge for less</div>
+    <div class="comparison-grid">
+      <div class="comp-card">
+        <div class="cc-label">Typical agency</div>
+        <div class="cc-price">$5,000–$15,000</div>
+        <div class="cc-note">Same deliverable, longer timelines, less personal attention</div>
+      </div>
+      <div class="comp-card nelo">
+        <div class="cc-label">Nelo Design Co.</div>
+        <div class="cc-price">$199–$999</div>
+        <div class="cc-note">Custom design, fast turnaround, direct communication</div>
+      </div>
+      <div class="comp-card">
+        <div class="cc-label">DIY (Wix / Squarespace)</div>
+        <div class="cc-price">$200–$500/yr</div>
+        <div class="cc-note">Your time + learning curve + results that look like a template</div>
+      </div>
+    </div>
+
+    <div class="roi-quote">
+      <p>"A well-built website isn't a cost — it's the salesperson that works 24/7, never calls in sick, and never asks for a commission."</p>
+    </div>
+  </section>
+
+  <section id="pricing">
+    <div class="section-label">Pricing</div>
+    <h2>Simple, transparent pricing.</h2>
+    <p class="pricing-sub">No hidden fees. Pick the package that fits your business.</p>
+
+    <div class="pricing-grid">
+      <div class="price-card">
+        <h3>Landing Page Starter</h3>
+        <div class="price-amount">$199</div>
+        <div class="price-period">one-time</div>
+        <div class="price-divider"></div>
+        <ul class="price-features">
+          <li><i class="ti ti-check"></i>1 custom landing page</li>
+          <li><i class="ti ti-check"></i>Mobile responsive design</li>
+          <li><i class="ti ti-check"></i>Contact form integration</li>
+          <li><i class="ti ti-check"></i>Basic SEO setup</li>
+          <li><i class="ti ti-check"></i>Fast loading optimization</li>
+          <li><i class="ti ti-check"></i>1 revision round</li>
+        </ul>
+        <a class="price-cta" href="mailto:NeloDesignCo@gmail.com">Get started</a>
+      </div>
+
+      <div class="price-card featured">
+        <div class="featured-badge">Most popular</div>
+        <h3>Landing Page Pro</h3>
+        <div class="price-amount">$399</div>
+        <div class="price-period">one-time</div>
+        <div class="price-divider"></div>
+        <ul class="price-features">
+          <li><i class="ti ti-check"></i>Everything in Starter</li>
+          <li><i class="ti ti-check"></i>Custom copywriting assistance</li>
+          <li><i class="ti ti-check"></i>Advanced conversion design</li>
+          <li><i class="ti ti-check"></i>Lead capture forms</li>
+          <li><i class="ti ti-check"></i>Analytics setup</li>
+          <li><i class="ti ti-check"></i>Up to 3 revisions</li>
+        </ul>
+        <a class="price-cta" href="mailto:NeloDesignCo@gmail.com">Get started</a>
+      </div>
+
+      <div class="price-card">
+        <h3>Business Website</h3>
+        <div class="price-amount">$599</div>
+        <div class="price-period">one-time</div>
+        <div class="price-divider"></div>
+        <ul class="price-features">
+          <li><i class="ti ti-check"></i>Up to 5 pages</li>
+          <li><i class="ti ti-check"></i>Custom design</li>
+          <li><i class="ti ti-check"></i>Mobile responsive</li>
+          <li><i class="ti ti-check"></i>Contact forms</li>
+          <li><i class="ti ti-check"></i>Basic SEO setup</li>
+          <li><i class="ti ti-check"></i>Google Maps integration</li>
+          <li><i class="ti ti-check"></i>Social media integration</li>
+          <li><i class="ti ti-check"></i>Up to 3 revisions</li>
+        </ul>
+        <a class="price-cta" href="mailto:NeloDesignCo@gmail.com">Get started</a>
+      </div>
+
+      <div class="price-card">
+        <h3>Business Website Pro</h3>
+        <div class="price-amount">$999</div>
+        <div class="price-period">one-time</div>
+        <div class="price-divider"></div>
+        <ul class="price-features">
+          <li><i class="ti ti-check"></i>Up to 10 pages</li>
+          <li><i class="ti ti-check"></i>Premium custom design</li>
+          <li><i class="ti ti-check"></i>Advanced SEO setup</li>
+          <li><i class="ti ti-check"></i>Blog integration</li>
+          <li><i class="ti ti-check"></i>Analytics & tracking</li>
+          <li><i class="ti ti-check"></i>Speed optimization</li>
+          <li><i class="ti ti-check"></i>Priority support</li>
+          <li><i class="ti ti-check"></i>Up to 5 revisions</li>
+        </ul>
+        <a class="price-cta" href="mailto:NeloDesignCo@gmail.com">Get started</a>
+      </div>
+    </div>
+
+    <div class="maintenance-card">
+      <div>
+        <h3>Monthly Maintenance</h3>
+        <div class="price-amount" style="font-family:'Playfair Display',serif; font-size:28px; font-weight:400; margin: 0.3rem 0 0.2rem;">$99<span style="font-size:16px; font-weight:300; color:#6B6A65;">/mo</span></div>
+        <div class="price-period" style="margin-bottom:1rem;">add-on to any package</div>
+        <p style="font-size:13px; color:#6B6A65; font-weight:300; line-height:1.65;">Keep your site secure, fast, and up to date — without lifting a finger.</p>
+        <a class="price-cta" style="display:inline-block; margin-top:1rem; padding:0.6rem 1.5rem;" href="mailto:NeloDesignCo@gmail.com">Add to my plan</a>
+      </div>
+      <ul class="price-features" style="padding-top:0.25rem;">
+        <li><i class="ti ti-check"></i>Website updates</li>
+        <li><i class="ti ti-check"></i>Security monitoring</li>
+        <li><i class="ti ti-check"></i>Performance checks</li>
+        <li><i class="ti ti-check"></i>Backup management</li>
+        <li><i class="ti ti-check"></i>Email support</li>
+        <li><i class="ti ti-check"></i>Minor content changes</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="process">
+    <div class="section-label">How it works</div>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">01</div>
+        <div class="step-content"><h3>Discovery call</h3><p>We learn about your business, goals, and what you need from your website.</p></div>
+      </div>
+      <div class="step">
+        <div class="step-num">02</div>
+        <div class="step-content"><h3>Design & build</h3><p>We design and develop your site — clean, fast, and built to convert.</p></div>
+      </div>
+      <div class="step">
+        <div class="step-num">03</div>
+        <div class="step-content"><h3>Review & revise</h3><p>You review the site. We refine it until it's exactly right.</p></div>
+      </div>
+      <div class="step">
+        <div class="step-num">04</div>
+        <div class="step-content"><h3>Launch</h3><p>Your new site goes live. We handle the technical side so you don't have to.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="section-label" style="justify-content:center;">Get in touch</div>
+    <h2>Ready to get started?</h2>
+    <p>Reach out — we'll put together a free proposal for your business.</p>
+    <div class="contact-row">
+      <a class="contact-pill" href="mailto:NeloDesignCo@gmail.com"><i class="ti ti-mail"></i> NeloDesignCo@gmail.com</a>
+      <a class="contact-pill" href="tel:+18138049031"><i class="ti ti-phone"></i> (813) 804-9031</a>
+    </div>
+  </section>
+
+  <footer>
+    <span class="footer-logo">Nelo Design Co.</span>
+    <p>© 2026 Nelo Design Co. All rights reserved.</p>
+  </footer>
+
+  <script>
+    function fmt(n) { return '$' + Math.round(n).toLocaleString(); }
+    function update() {
+      var cv = parseInt(document.getElementById('custVal').value);
+      var fr = parseInt(document.getElementById('freq').value);
+      var nc = parseInt(document.getElementById('newCust').value);
+      var pkg = parseInt(document.getElementById('pkgSelect').value);
+      document.getElementById('custValOut').textContent = fmt(cv);
+      document.getElementById('freqOut').textContent = fr + '×/yr';
+      document.getElementById('newCustOut').textContent = nc + '/mo';
+      var lifetimeVal = cv * fr;
+      var monthlyRev = nc * cv;
+      var annualRev = nc * cv * 12;
+      var paybackDays = Math.round((pkg / monthlyRev) * 30);
+      var roiYear = Math.round(((annualRev - pkg) / pkg) * 100);
+      var r = document.getElementById('results');
+      r.innerHTML =
+        '<div class="result-card"><div class="rc-label">Lifetime value of 1 customer</div><div class="rc-num">' + fmt(lifetimeVal) + '</div><div class="rc-sub">Based on ' + fr + ' visits/yr at ' + fmt(cv) + ' each</div></div>' +
+        '<div class="result-card"><div class="rc-label">Monthly revenue from new customers</div><div class="rc-num">' + fmt(monthlyRev) + '</div><div class="rc-sub">' + nc + ' new customers × ' + fmt(cv) + '</div></div>' +
+        '<div class="result-card green"><div class="rc-label">Website pays for itself in</div><div class="rc-num">' + (paybackDays < 30 ? 'Under 30 days' : paybackDays + ' days') + '</div><div class="rc-sub">Then it\'s pure profit every month after</div></div>' +
+        '<div class="result-card green"><div class="rc-label">First-year return on investment</div><div class="rc-num">' + roiYear.toLocaleString() + '% ROI</div><div class="rc-sub">' + fmt(annualRev) + ' in new revenue vs. ' + fmt(pkg) + ' investment</div></div>';
+    }
+    ['custVal','freq','newCust'].forEach(function(id) { document.getElementById(id).addEventListener('input', update); });
+    document.getElementById('pkgSelect').addEventListener('change', update);
+    update();
+  </script>
+
+</body>
+</html>
